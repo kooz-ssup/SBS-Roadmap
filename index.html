@@ -832,11 +832,11 @@ const FIREBASE_CONFIG = {
 };
 const FB_VER = "10.12.2";
 /* ★ App Check (우리 사이트에서 온 요청만 데이터베이스 접근 허용)
-   reCAPTCHA "사이트 키"를 아래 따옴표 안에 붙여 넣으세요. 비워 두면 App Check를 쓰지 않습니다.
-   reCAPTCHA Enterprise 키를 쓸 때만 APP_CHECK_ENTERPRISE를 true로 바꾸세요. */
+   Google Cloud Fraud Defense(옛 reCAPTCHA Enterprise)에서 만든 "키 ID"를 아래 따옴표 안에 붙여 넣으세요.
+   비워 두면 App Check를 쓰지 않습니다. (옛 reCAPTCHA v3 클래식 키를 쓸 때만 APP_CHECK_ENTERPRISE를 false로) */
 const APP_CHECK_KEY = "";
-const APP_CHECK_ENTERPRISE = false;
-const APP_VERSION = "2026-12-11 · 신버전 로드맵 v1.1 (보호 설정)";
+const APP_CHECK_ENTERPRISE = true;
+const APP_VERSION = "2026-12-11 · 신버전 로드맵 v1.2 (보호 설정)";
 
 /* ================= 저장소 (Firebase, 설정 전에는 이 브라우저) ================= */
 const DEL = Object.freeze({ __del: true });
