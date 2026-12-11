@@ -515,7 +515,7 @@ body.pm .q-items .exta-print{font-size:12.5px;color:#4B5563;line-height:1.5}
 .modal .mb{padding:6px 18px 4px;display:grid;gap:12px}
 .modal label{display:grid;gap:4px;font-size:13px;font-weight:700}
 .modal label.chk{display:flex;align-items:center;gap:8px;font-weight:600}
-.modal input[type=text],.modal input[type=number],.modal textarea{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--field);width:100%}
+.modal select,.modal input[type=text],.modal input[type=number],.modal textarea{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--field);width:100%}
 .modal .help{font-size:12px;color:var(--muted);font-weight:400}
 .modal .ma{display:flex;gap:8px;padding:14px 18px 16px;flex-wrap:wrap}
 .modal .ma .left{margin-right:auto}
@@ -558,6 +558,81 @@ body.pm .goal.empty-goal,body.pm .no-print,body.pm .hdr-toggle,body.pm .rm-foot,
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
+
+/* ── 신버전 로드맵 (STEP 열 + 디자인 코어 + 과정설계) ── */
+.sheet.nrm{--paper:#fff;--ink:#27222c;--muted:#7c7383;--line:#e7dee5;--field:#faf6f9;--sel:#fff0f3;--blush:#f8d3da;--rose:#e43a55;--rose-d:#b81f3c;--navy:#2d2b63;
+  --n-ink:#1b1f27;--n-head:#13294b;--n-mut:#5d6675;--n-line:#e3e7ee;--n-sub:#f5f7fa;--n-cl:#cfd6e2;--n-acc:#1d6fd9;--n-acc2:#e43a55;--n-ckbg:#fff0f3;--n-band:#e6efff;
+  background:#fff;color:var(--n-ink);color-scheme:light}
+.nscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.nin{min-width:1000px;padding:14px 22px 16px}
+.nhead{display:flex;align-items:center;gap:16px;padding:0 0 9px;border-bottom:2px solid var(--n-head);margin-bottom:8px}
+.nhead .t{font-size:25px;font-weight:900;letter-spacing:-.01em;color:var(--n-head);line-height:1}
+.nhead .s{font-size:12.5px;color:var(--n-mut);font-weight:600;margin-top:3px}
+.nhead .logo{margin-left:auto;height:26px;width:auto}
+.nico{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.ncore{display:grid;grid-template-columns:150px minmax(0,1.6fr) minmax(0,1fr);border:1px solid var(--n-line);border-radius:10px;background:var(--n-sub);margin:0 0 6px;overflow:hidden}
+.ncore .lab{padding:6px 10px;display:flex;align-items:center;gap:8px;background:var(--n-band);font-weight:800;font-size:13px;color:var(--n-head)}
+.ncore .lab small{display:block;font-size:10.5px;font-weight:600;color:var(--n-mut)}
+.ncore .ci{width:26px;height:26px;border-radius:7px;padding:5px;background:var(--n-head);color:#fff;flex:none}
+.ncore .part{padding:6px 8px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;border-left:1px dashed var(--n-line)}
+.ncore .part > b{font-size:10.5px;color:var(--n-mut);margin-right:4px}
+.ncore .part > span{font-size:11px;color:var(--n-mut)}
+.ngrid{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,2.4fr) minmax(0,1.2fr) minmax(0,1.3fr)}
+.ngh{position:relative;display:flex;align-items:center;gap:6px;padding:5px 30px 5px 10px;font-size:11.5px;font-weight:800;color:var(--n-head);border-bottom:1px solid var(--n-line)}
+.ngh:first-child{padding-left:6px}
+.ngh .si{width:22px;height:22px;border-radius:6px;padding:4px;background:var(--n-head);color:#fff;flex:none}
+.ngh.s4 .si{background:var(--n-acc2)}
+.ngh .st{display:flex;flex-direction:column;line-height:1.1}
+.ngh .st small{font-size:9px;letter-spacing:.06em;color:var(--n-mut);font-weight:800}
+.ngh.s1::after,.ngh.s2::after,.ngh.s3::after{content:"";position:absolute;right:10px;top:50%;width:9px;height:9px;margin-top:-5px;border-top:2px solid var(--n-acc);border-right:2px solid var(--n-acc);transform:rotate(45deg)}
+.nth{display:flex;align-items:center;gap:7px;padding:5px 6px;border-bottom:1px solid var(--n-line);position:relative;min-width:0}
+.nth .ti{width:28px;height:28px;border-radius:8px;flex:none;padding:5px;color:var(--tc);background:color-mix(in srgb,var(--tc) 13%,#fff);display:grid;place-items:center;font-size:16px;line-height:1}
+.nth .tx{display:flex;flex-direction:column;min-width:0}
+.nth .tx b{font-size:13px;line-height:1.15;color:var(--n-head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nth .tx span{font-size:9.5px;color:var(--n-mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nth[role=button]{cursor:pointer}
+.nth .cctrl{margin-left:auto}
+.nth .nadd{display:flex;gap:3px;margin-top:3px}
+.nth .nadd button{font-size:10px;font-weight:700;border:1px dashed var(--n-cl);background:#fff;border-radius:5px;padding:1px 5px;color:var(--n-mut)}
+.ncell{padding:4px;border-bottom:1px solid var(--n-line);border-left:1px dashed var(--n-line);display:flex;flex-wrap:wrap;gap:3px;align-content:center;align-items:center;min-width:0}
+.ncell:empty::after{content:"–";color:var(--n-line);font-size:12px;margin:auto}
+.ncell.c2{background:color-mix(in srgb,var(--n-acc) 2.5%,#fff)}
+.ncell.c3{background:color-mix(in srgb,var(--n-acc) 5%,#fff)}
+.ncell.c4{background:color-mix(in srgb,var(--n-acc2) 4.5%,#fff)}
+.nchip{border:1px solid var(--n-cl);background:#fff;border-radius:6px;padding:2px 6px;font:inherit;font-size:11px;font-weight:600;line-height:1.25;color:var(--n-ink);display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 5px;position:relative;text-align:left;cursor:pointer;max-width:100%}
+.nchip .r{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.nchip em{font-style:normal;font-size:9.5px;font-weight:700;padding:0 4px;border-radius:4px;background:var(--n-sub);color:var(--n-mut)}
+.nchip em.we{background:var(--n-acc);color:#fff}
+.nchip small{font-size:9px;color:var(--n-mut);font-weight:500;white-space:normal}
+.nchip.ai{border-color:var(--n-acc)}
+.nchip.pf{background:var(--n-sub)}
+.nchip.on{border:2px solid var(--n-acc2);padding:1px 5px;background:var(--n-ckbg)}
+.nchip.on::after{content:"✓";position:absolute;top:-7px;right:-6px;width:15px;height:15px;border-radius:50%;background:var(--n-acc2);color:#fff;font-size:9.5px;font-weight:800;display:grid;place-items:center}
+.nchip.locked{opacity:.38;cursor:default}
+.nchip.add{border-style:dashed;color:var(--n-mut)}
+.nrm.focus .nchip:not(.on):not(.pf){opacity:.38}
+.nrm.mode-check .nchip{cursor:copy}
+.nlegend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:7px;font-size:11px;color:var(--n-mut);align-items:center}
+.nlegend em{font-style:normal;font-size:9.5px;font-weight:700;padding:0 4px;border-radius:4px;background:var(--n-sub);margin-right:4px}
+.nlegend em.we{background:var(--n-acc);color:#fff}
+.nplan{margin-top:8px;border:1px solid var(--n-line);border-radius:10px;padding:8px 12px 7px;display:grid;grid-template-columns:160px minmax(0,1fr);gap:10px;align-items:center}
+.nplan .ph b{display:block;font-size:13px;color:var(--n-head);line-height:1.2}
+.nplan .ph span{display:block;font-size:10.5px;color:var(--n-acc2);font-weight:700;margin-top:2px}
+.nplan .ph small{display:block;font-size:9.5px;color:var(--n-mut);margin-top:2px}
+.nplan .pp{position:relative}
+.nplan .pbar{position:absolute;left:0;right:0;top:7px;height:5px;border-radius:3px;background:linear-gradient(90deg,color-mix(in srgb,var(--n-acc2) 22%,#fff),var(--n-acc2))}
+.nplan .pnodes{position:relative;display:flex}
+.pnode{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 2px;border-radius:6px;user-select:none;-webkit-user-select:none}
+.pnode.mv{cursor:grab;touch-action:none}
+.pnode.mv:active{cursor:grabbing}
+.pnode i{font-style:normal;width:19px;height:19px;border-radius:50%;background:#fff;border:2px solid var(--n-acc2);color:var(--n-acc2);font-size:9.5px;font-weight:800;display:grid;place-items:center;margin-bottom:3px}
+.pnode b{font-size:11px;line-height:1.2;color:var(--n-ink);word-break:keep-all}
+.pnode em{font-style:normal;font-size:9.5px;color:var(--n-mut);font-weight:700}
+.pnode.drag{background:var(--n-ckbg);outline:1px dashed var(--n-acc2)}
+.pnode.drag i{background:var(--n-acc2);color:#fff}
+.nplan .pempty{font-size:11.5px;color:var(--n-mut)}
+body.pm .nscroll{overflow:visible}
+
 /* ── 출력 ── */
 @page{size:A4 landscape;margin:8mm}
 @page ex{size:A4 portrait;margin:8mm}
@@ -589,6 +664,8 @@ body.pm .goal.empty-goal,body.pm .no-print,body.pm .hdr-toggle,body.pm .rm-foot,
   .ex textarea.exta::placeholder{color:transparent}
   .home-actions,#modal,.toast,.sugg,.lb{display:none!important}
   .rm{zoom:var(--rmz,.8);margin:var(--rmmt,0px) auto 0!important}
+  .nscroll{overflow:visible}
+  .nplan .ph small{display:none}
   .sc{zoom:var(--scz,.8);margin:var(--scmt,0px) auto 0!important}
   body[data-print="page"] main > .sheet{margin:0 auto!important}
   .simg{break-inside:avoid}
@@ -742,7 +819,7 @@ const FIREBASE_CONFIG = {
   appId: "1:106910380951:web:1c01a80781179f90668ad2"
 };
 const FB_VER = "10.12.2";
-const APP_VERSION = "2026-11-19 · 방향키·과목선택 v6";
+const APP_VERSION = "2026-12-11 · 신버전 로드맵 v1";
 
 /* ================= 저장소 (Firebase, 설정 전에는 이 브라우저) ================= */
 const DEL = Object.freeze({ __del: true });
@@ -940,7 +1017,7 @@ const saveRoadmap = () => save("app/roadmap", S.roadmap);
 const saveSchedule = () => save("app/schedule", S.schedule);
 function newStudent(name, phone4) {
   return {
-    id: secureId(), name: name || "", phone4: phone4 || "", checked: {}, cells: {},
+    id: secureId(), name: name || "", phone4: phone4 || "", checked: {}, cells: {}, rmVer: "new",
     owner: Store.user?.email || "", ownerName: Store.user?.displayName || Store.user?.email || "", ownerPhone4: Store.phone4 || "",
     createdAt: Date.now(), updatedAt: Date.now()
   };
@@ -1034,6 +1111,7 @@ function renderBar() {
       <button class="btn sm" data-act="editStudent"${S.cur ? "" : " disabled"} title="이름·휴대폰 뒷번호 수정">정보 수정</button>
       <button class="btn sm danger" data-act="delStudent"${S.cur ? "" : " disabled"}>삭제</button>
       ${Store.local ? "" : `<button class="btn sm" data-act="shareLink"${S.cur ? "" : " disabled"} title="이 수강생만 볼 수 있는 링크">🔗 학생용 링크</button>`}
+      <div class="seg" role="group" aria-label="로드맵 버전" title="${S.cur ? "이 수강생의 로드맵 모양 (학생용 링크·출력에도 적용)" : "로드맵 모양"}"><button data-act="rmVer" data-v="old" aria-pressed="${rmVer() === "old"}">구버전</button><button data-act="rmVer" data-v="new" aria-pressed="${rmVer() === "new"}">신버전</button></div>
       <span class="spacer"></span>
       <div class="seg" role="group" aria-label="작업 모드">
         <button data-act="mode" data-m="view" aria-pressed="${S.mode === "view"}">보기</button>
@@ -1076,6 +1154,7 @@ function roadmapHTML() {
   }
   const sel = selSet();
   const any = R.courses.some(c => c.subjects.some(s => sel.has(s.id)));
+  if (rmVer() === "new") return roadmapNewHTML(R, sel, any, edit);
   const useImg = R.headerImg !== false;
   const imgToggle = edit ? `<label class="hdr-toggle no-print"><input type="checkbox" data-k="hdrimg"${useImg ? " checked" : ""}> 제목을 원본 이미지로 표시${useImg ? " (글자로 고치려면 체크 해제)" : ""}</label>` : "";
   const head = useImg
@@ -1091,6 +1170,172 @@ function roadmapHTML() {
   const headBlock = useImg ? `<div class="rm-headimg"><img src="${HEADER_IMG}" alt="CURRICULUM ROAD MAP, 실무 맞춤형 교육과정, 기초부터 취업까지!"></div>` : `<div class="rm-head">${head}</div>`;
   return `<section class="sheet rm mode-${S.mode}${S.focus && any && S.mode !== "edit" ? " focus" : ""}">${imgToggle}${goalHTML()}${headBlock}<div class="rm-body">${body}</div>${foot}</section>`;
 }
+
+/* ================= 신버전 로드맵 ================= */
+const NSV = d => `<svg class="nico" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const NIC = {
+  pen: '<path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/>',
+  web: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  interior: '<path d="M3 10.5L12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/>',
+  motion: '<rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3z"/>',
+  video: '<rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3z"/>',
+  cg: '<path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/>',
+  office: '<circle cx="12" cy="8" r="6"/><path d="M15.5 13L17 22l-5-3-5 3 1.5-9"/>',
+  art: '<path d="M9.06 11.9l8.07-8.06a2.85 2.85 0 114.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 00-3-3.02z"/>',
+  product: '<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 00-4 12.7V17h8v-2.3A7 7 0 0012 2z"/>',
+  program: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9L7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+  st1: '<path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.5-2.5z"/>',
+  st2: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  st3: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+  st4: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0z"/><path d="M17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"/>',
+  lay: '<path d="M12 2l10 5-10 5L2 7z"/><path d="M2 12l10 5 10-5M2 17l10 5 10-5"/>'
+};
+const N_COLORS = ["#e0457b", "#2f80ed", "#16a085", "#f2994a", "#7b61ff", "#64748b", "#eb5757", "#27ae60", "#828282", "#0ea5b7"];
+const N_STEPS = ["기초·툴", "직무 심화", "AI 실무", "포트폴리오·취업"];
+const N_CORE = new Set(["컨셉아트", "포토샵올인원", "일러스트올인원", "AI프롬프트", "포폴디렉터"]);
+const N_STEP1 = ["컨셉아트", "컨셉드로잉", "기초아트웍", "포토샵", "일러스트", "엑셀실무", "컴활", "유튜브크리에이터", "프리미어", "캐드"];
+const nKey = s => (s.name || "").replace(/\s+/g, "");
+function isCore(s) { if (s.kind === "pf") return false; return typeof s.core === "boolean" ? s.core : N_CORE.has(nKey(s)); }
+function autoStep(s) {
+  const n = nKey(s);
+  if (s.kind === "pf" || /포폴/.test(n)) return 4;
+  if (/^A\.?I/i.test(n)) return 3;
+  if (N_STEP1.some(x => n.startsWith(x))) return 1;
+  return 2;
+}
+function stepOf(s) { const v = +s.step; return v >= 1 && v <= 4 ? v : autoStep(s); }
+/* 버전: 수강생마다 저장 (값이 없는 기존 수강생은 구버전), 수강생이 없으면 이 브라우저 설정 */
+function rmVer() {
+  if (S.cur) return S.cur.rmVer === "new" ? "new" : "old";
+  return lsGet("pref:rmVer") === "old" ? "old" : "new";
+}
+function coreGroups() {
+  const map = new Map();
+  (S.roadmap?.courses || []).forEach(c => c.subjects.forEach(s => {
+    if (!isCore(s)) return;
+    const k = subjKey(s);
+    if (!map.has(k)) map.set(k, { k, s, items: [] });
+    map.get(k).items.push({ c, s });
+  }));
+  return [...map.values()].sort((a, b) => stepOf(a.s) - stepOf(b.s));
+}
+function mainCourse(sel) {
+  let best = null, n = 0;
+  (S.roadmap?.courses || []).forEach(c => { const m = c.subjects.filter(s => sel.has(s.id) && !isCore(s)).length; if (m > n) { n = m; best = c; } });
+  return best;
+}
+function coreRep(g, sel) {
+  const mc = mainCourse(sel);
+  return g.items.find(x => sel.has(x.s.id)) || (mc && g.items.find(x => x.c === mc)) || g.items[0];
+}
+function nWeek(s) {
+  let nm = (s.name || "").replace(/\n/g, " "), lv = s.level || "", nt = s.note || "", we = false;
+  if (/\(주\)/.test(nm)) { we = true; nm = nm.replace(/\(주\)/g, "").trim(); }
+  if (/\(주\)/.test(lv)) { we = true; lv = lv.replace(/\(주\)/g, "").trim(); }
+  if (/^\(주\)$/.test(nt.trim())) { we = true; nt = ""; }
+  return { nm, lv, nt, we };
+}
+function nchip(s, on, attrs) {
+  const pf = s.kind === "pf", ai = /^A\.?I/i.test(nKey(s));
+  const locked = S.studentView && !on && !pf;
+  const { nm, lv, nt, we } = nWeek(s);
+  const label = [s.name, s.level].filter(Boolean).join(" ").replace(/\n/g, " ");
+  return `<button type="button" class="nchip${pf ? " pf" : ""}${ai ? " ai" : ""}${on ? " on" : ""}${locked ? " locked" : ""}"${locked ? ' aria-disabled="true"' : ""} ${attrs} aria-pressed="${on}" aria-label="${esc(label)}">`
+    + `<span class="r">${pf ? '<span aria-hidden="true">📁</span>' : ""}${esc(nm)}${lv ? `<em>${esc(lv)}</em>` : ""}${we ? '<em class="we">주말</em>' : ""}</span>`
+    + (nt ? `<small>${esc(nt)}</small>` : "") + `</button>`;
+}
+function nTrackIcon(c) {
+  const k = iconKey(c.icon);
+  return k && NIC[k] ? `<span class="ti">${NSV(NIC[k])}</span>` : `<span class="ti" aria-hidden="true">${esc(c.icon || "📘")}</span>`;
+}
+function roadmapNewHTML(R, sel, any, edit) {
+  const tags = (R.tags || []).filter(Boolean);
+  const head = `<div class="nhead"><div><div class="t">${esc(R.title || "CURRICULUM ROADMAP")}</div><div class="s">${esc((tags.length ? tags : ["실무 맞춤형 교육과정", "기초부터 취업까지!"]).join(" · "))}</div></div><img class="logo" src="${SBS_LOGO}" alt="SBS아카데미컴퓨터AIX학원"></div>`;
+  const groups = coreGroups();
+  const cchip = g => { const on = g.items.some(x => sel.has(x.s.id)); return nchip(g.s, on, `data-act="core" data-k="${esc(g.k)}"`); };
+  const early = groups.filter(g => stepOf(g.s) < 4), late = groups.filter(g => stepOf(g.s) === 4);
+  const core = groups.length ? `<div class="ncore"><div class="lab"><span class="ci">${NSV(NIC.lay)}</span><span>디자인 코어<small>모든 트랙 공통 기초</small></span></div>
+    <div class="part"><b>공통 기초</b>${early.map(cchip).join("") || "<span>–</span>"}</div>
+    <div class="part"><b>공통 마무리</b>${late.map(cchip).join("") || "<span>–</span>"}<span>수강생포폴은 과정마다 달라서 각 트랙 끝에 있어요</span></div></div>` : "";
+  const clickable = S.mode !== "view";
+  let grid = `<div class="ngh">트랙</div>` + N_STEPS.map((l, i) => `<div class="ngh s${i + 1}"><span class="si">${NSV(NIC["st" + (i + 1)])}</span><span class="st"><small>STEP ${i + 1}</small>${l}</span></div>`).join("");
+  R.courses.forEach((c, ci) => {
+    const col = N_COLORS[ci % N_COLORS.length];
+    const cells = [[], [], [], []];
+    c.subjects.forEach(s => { if (!isCore(s)) cells[stepOf(s) - 1].push(nchip(s, sel.has(s.id), `data-act="subj" data-c="${esc(c.id)}" data-s="${esc(s.id)}"`)); });
+    const ctrl = edit ? `<div class="cctrl">
+      <button data-act="cMove" data-c="${esc(c.id)}" data-d="-1" title="위로" aria-label="위로">▲</button>
+      <button data-act="cMove" data-c="${esc(c.id)}" data-d="1" title="아래로" aria-label="아래로">▼</button>
+      <button data-act="cDel" data-c="${esc(c.id)}" title="과정 삭제" aria-label="과정 삭제">🗑</button></div>` : "";
+    const add = edit ? `<span class="nadd"><button type="button" data-act="addSubj" data-c="${esc(c.id)}">+ 과목</button><button type="button" data-act="addPf" data-c="${esc(c.id)}">+ 수강생포폴</button></span>` : "";
+    grid += `<div class="nth" style="--tc:${col}"${clickable ? ` data-act="course" data-c="${esc(c.id)}" role="button" tabindex="0" title="${S.mode === "check" ? "과정 전체 체크" : "과정 정보 수정"}"` : ""}>${nTrackIcon(c)}<span class="tx"><b>${esc(c.name)}</b>${c.sub ? `<span>${esc(c.sub)}</span>` : ""}${add}</span>${ctrl}</div>`
+      + cells.map((x, i) => `<div class="ncell c${i + 1}">${x.join("")}</div>`).join("");
+  });
+  if (!R.courses.length && !edit) grid += `<div class="empty" style="grid-column:1/-1"><p>과정이 없어요. 상단 [편집]에서 과정을 추가하세요.</p></div>`;
+  const addC = edit ? `<div class="add-course"><button class="btn" data-act="addCourse">+ 과정 추가</button></div>` : "";
+  const legend = `<div class="nlegend"><span><em>1~2</em>모듈 개월 수</span><span><em class="we">주말</em>주말반</span><span>📁 수강생포폴</span>${edit ? "<span>과목을 누르면 STEP·디자인 코어도 바꿀 수 있어요</span>" : ""}</div>`;
+  const foot = edit ? `<div class="rm-foot"><button class="btn sm danger" data-act="resetRoadmap">기본 로드맵으로 되돌리기</button></div>` : "";
+  return `<section class="sheet rm nrm mode-${S.mode}${S.focus && any && S.mode !== "edit" ? " focus" : ""}">${goalHTML()}<div class="nscroll"><div class="nin">${head}${core}<div class="ngrid">${grid}</div>${addC}${planHTML(sel)}${legend}</div></div>${foot}</section>`;
+}
+/* 과정설계: 체크한 과목을 순서대로 (같은 과목은 한 번만) */
+function planItems(sel) {
+  const seen = new Set(), list = [];
+  (S.roadmap?.courses || []).forEach(c => c.subjects.forEach(s => {
+    if (!sel.has(s.id) || s.kind === "pf") return;
+    const k = subjKey(s); if (seen.has(k)) return;
+    seen.add(k); list.push({ c, s });
+  }));
+  const saved = Array.isArray(S.cur?.plan) ? S.cur.plan : [];
+  const out = list.filter(x => saved.includes(x.s.id)).sort((a, b) => saved.indexOf(a.s.id) - saved.indexOf(b.s.id));
+  list.filter(x => !saved.includes(x.s.id)).sort((a, b) => stepOf(a.s) - stepOf(b.s)).forEach(x => {
+    let i = out.findIndex(o => stepOf(o.s) > stepOf(x.s)); if (i < 0) i = out.length; out.splice(i, 0, x);
+  });
+  return out;
+}
+function planHTML(sel) {
+  if (!S.cur) return "";
+  const items = planItems(sel);
+  const mv = exCanEdit();
+  if (!items.length) return mv ? `<div class="nplan no-print"><div class="ph"><b>${esc(S.cur.name || "수강생")} 님 과정설계</b></div><div class="pempty">[수강 과목 체크]에서 과목을 고르면 여기에 순서대로 쌓여요.</div></div>` : "";
+  const mc = mainCourse(sel);
+  return `<div class="nplan"><div class="ph"><b>${esc(S.cur.name || "수강생")} 님 과정설계</b><span>${mc ? esc(mc.name) + " 트랙 · " : ""}${items.length}과목</span>${mv ? "<small>과목을 끌어서 순서 변경</small>" : ""}</div>
+    <div class="pp"><div class="pbar"></div><div class="pnodes" id="planNodes">${items.map((x, i) => {
+      const { lv, we } = nWeek(x.s);
+      return `<div class="pnode${mv ? " mv" : ""}"${mv ? ' tabindex="0"' : ""} data-s="${esc(x.s.id)}" aria-label="${i + 1}번 ${esc((x.s.name || "").replace(/\n/g, " "))}${mv ? ", 좌우 방향키로 순서 이동" : ""}"><i>${i + 1}</i><b>${esc((x.s.name || "").replace(/\n/g, " "))}</b>${lv || we ? `<em>${esc(lv)}${we ? " 주말" : ""}</em>` : ""}</div>`;
+    }).join("")}</div></div></div>`;
+}
+function planSync(save) {
+  const box = $("#planNodes"); if (!box) return;
+  const ids = [...box.children].map(c => c.dataset.s);
+  [...box.children].forEach((c, i) => { c.querySelector("i").textContent = i + 1; });
+  if (save && S.cur && exCanEdit()) { S.cur.plan = ids; patchStudent({ plan: ids }); }
+}
+let planDrag = null;
+document.addEventListener("pointerdown", e => {
+  const n = e.target.closest?.(".pnode.mv"); if (!n || e.button > 0) return;
+  planDrag = n; n.classList.add("drag");
+  try { n.setPointerCapture(e.pointerId); } catch (err) {}
+  e.preventDefault();
+});
+document.addEventListener("pointermove", e => {
+  if (!planDrag) return;
+  const box = planDrag.parentNode;
+  let before = null;
+  for (const c of box.children) { if (c === planDrag) continue; const r = c.getBoundingClientRect(); if (e.clientX < r.left + r.width / 2) { before = c; break; } }
+  if (before !== planDrag.nextSibling) { box.insertBefore(planDrag, before); planSync(false); }
+});
+const planEnd = () => { if (!planDrag) return; planDrag.classList.remove("drag"); planDrag = null; planSync(true); };
+document.addEventListener("pointerup", planEnd);
+document.addEventListener("pointercancel", planEnd);
+document.addEventListener("keydown", e => {
+  const n = e.target.closest?.(".pnode.mv"); if (!n || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
+  e.preventDefault();
+  const box = n.parentNode;
+  if (e.key === "ArrowLeft" && n.previousElementSibling) box.insertBefore(n, n.previousElementSibling);
+  else if (e.key === "ArrowRight" && n.nextElementSibling) box.insertBefore(n.nextElementSibling, n);
+  else return;
+  planSync(true); n.focus();
+});
 
 function courseHTML(c, ci, sel, edit) {
   const has = c.subjects.some(s => sel.has(s.id));
@@ -2477,7 +2722,17 @@ function editSubject(c, s) {
       o.note = box.querySelector("#f-note").value.trim();
       o.br = box.querySelector("#f-br").checked;
       o.sched = box.querySelector("#f-sched").value.split(/[,\n]/).map(x => x.trim()).filter(Boolean).join(", ");
+      const stv = box.querySelector("#f-step").value;
+      if (stv) o.step = +stv; else delete o.step;
+      const cf = box.querySelector("#f-core");
+      if (cf) o.core = cf.checked;
       if (isNew) c.subjects.push(o);
+      /* 같은 과목은 신버전 STEP·디자인 코어도 똑같이 */
+      S.roadmap.courses.forEach(cc => cc.subjects.forEach(ss => {
+        if (ss === o || subjKey(ss) !== subjKey(o)) return;
+        if (o.step) ss.step = o.step; else delete ss.step;
+        if (typeof o.core === "boolean" && ss.kind !== "pf") ss.core = o.core;
+      }));
       /* 같은 과목(과목명+단계)은 다른 과정에서도 수업일정표 항목을 똑같이 */
       let same = 0;
       S.roadmap.courses.forEach(cc => cc.subjects.forEach(ss => { if (ss !== o && subjKey(ss) === subjKey(o) && (ss.sched || "") !== o.sched) { ss.sched = o.sched; same++; } }));
@@ -2499,7 +2754,9 @@ function editSubject(c, s) {
       <label>단계·회차<input type="text" id="f-level" value="${esc(v.level)}" placeholder="예: 1~2, 1~6"></label>
       <label>작은 설명<input type="text" id="f-note" value="${esc(v.note)}" placeholder="예: 발상과 표현, 색채학"></label>
       <label>수업일정표 항목<input type="text" id="f-sched" value="${esc(v.sched || "")}" placeholder="예: 유크리 1, 유크리 2"><span class="help">시간표 칸에 넣을 <b>한 달 단위</b> 수업 이름을 쉼표(,)로 나눠 적어요. 1~2가 한 달이면 비워 두세요(‘과목명 단계’ 한 개로 나와요).</span></label>
-      <label class="chk"><input type="checkbox" id="f-br"${v.br ? " checked" : ""}> 이 과목부터 다음 줄(갈래)로 표시</label>`,
+      <label class="chk"><input type="checkbox" id="f-br"${v.br ? " checked" : ""}> 이 과목부터 다음 줄(갈래)로 표시 <span class="help">(구버전)</span></label>
+      <label>신버전 STEP<select id="f-step"><option value="">자동 (지금: STEP ${autoStep(Object.assign({}, v, { kind: s?.kind || "" }))})</option>${N_STEPS.map((l, i) => `<option value="${i + 1}"${+v.step === i + 1 ? " selected" : ""}>STEP ${i + 1} ${l}</option>`).join("")}</select><span class="help">같은 과목(과목명+단계)은 다른 과정에도 똑같이 적용돼요.</span></label>
+      ${s?.kind === "pf" ? "" : `<label class="chk"><input type="checkbox" id="f-core"${isCore(v) ? " checked" : ""}> 디자인 코어 <span class="help">신버전에서 트랙마다 반복하지 않고 맨 위 공통 띠에 한 번만 보여요</span></label>`}`,
     actions
   });
 }
@@ -2736,6 +2993,27 @@ const ACT = {
     else if (S.studentView && !selSet().has(s.id)) toast("등록한 과목의 커리큘럼만 볼 수 있어요");
     else go({ name: "subject", cid: c.id, sid: s.id });
   },
+  rmVer(el) {
+    const v = el.dataset.v === "old" ? "old" : "new";
+    if (S.cur) {
+      if (!exCanEdit()) { toast("담당 수강생만 바꿀 수 있어요"); return; }
+      S.cur.rmVer = v; patchStudent({ rmVer: v });
+    } else lsSet("pref:rmVer", v);
+    render();
+  },
+  core(el) {
+    const g = coreGroups().find(x => x.k === el.dataset.k); if (!g) return;
+    const sel = selSet(), rep = coreRep(g, sel);
+    if (S.mode === "check") {
+      if (S.justDragged) return;
+      if (!S.cur) { ACT.newStudent(); return; }
+      const st = ensureStudent(); st.checked = st.checked || {};
+      const part = {};
+      if (g.items.some(x => st.checked[x.s.id])) g.items.forEach(x => { if (st.checked[x.s.id]) { delete st.checked[x.s.id]; part[x.s.id] = DEL; } });
+      else { st.checked[rep.s.id] = true; part[rep.s.id] = true; }
+      patchStudent({ checked: part }); render();
+    } else ACT.subj({ dataset: { c: rep.c.id, s: rep.s.id } });
+  },
   course(el) {
     const c = findCourse(el.dataset.c);
     if (!c) return;
@@ -2944,7 +3222,7 @@ document.addEventListener("click", e => {
   fn(el, e);
 });
 document.addEventListener("keydown", e => {
-  if ((e.key === "Enter" || e.key === " ") && e.target.matches('.clabel[role="button"]')) { e.preventDefault(); ACT.course(e.target); }
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches('.clabel[role="button"], .nth[role="button"]')) { e.preventDefault(); ACT.course(e.target); }
 });
 document.addEventListener("change", e => {
   if (e.target.dataset?.k === "rowlabel" && !tplMode() && stuScope()) { applyTimeMerge(e.target.dataset.g, e.target.value); return; }
