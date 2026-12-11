@@ -586,7 +586,7 @@ body.pm .goal.empty-goal,body.pm .no-print,body.pm .hdr-toggle,body.pm .rm-foot,
 .ncore .lab{padding:6px 10px;display:flex;align-items:center;gap:8px;background:var(--n-band);font-weight:800;font-size:13px;color:var(--n-head)}
 .ncore .lab small{display:block;font-size:10.5px;font-weight:600;color:var(--n-mut)}
 .ncore .ci{width:26px;height:26px;border-radius:7px;padding:5px;background:var(--n-head);color:#fff;flex:none}
-.ncore .part{padding:6px 8px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;border-left:1px dashed var(--n-line)}
+.ncore .part{padding:7px 8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-left:1px dashed var(--n-line)}
 .ncore .part > b{font-size:10.5px;color:var(--n-mut);margin-right:4px}
 .ncore .part > span{font-size:11px;color:var(--n-mut)}
 .ngrid{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,2.4fr) minmax(0,1.2fr) minmax(0,1.3fr)}
@@ -604,21 +604,25 @@ body.pm .goal.empty-goal,body.pm .no-print,body.pm .hdr-toggle,body.pm .rm-foot,
 .nth .tx span{font-size:9.5px;color:var(--n-mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nth[role=button]{cursor:pointer}
 .nth .cctrl{margin-left:auto}
-.nth .nadd{display:flex;gap:3px;margin-top:3px}
+.nrm.mode-edit .nth{flex-wrap:wrap;align-content:center;row-gap:4px}
+.nrm.mode-edit .nth .tx b{white-space:normal;overflow:visible}
+.nrm.mode-edit .nth .tx span{white-space:normal}
+.nth .nedit{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.nth .nedit .cctrl{margin:0}
+.nth .nadd{display:flex;gap:3px}
 .nth .nadd button{font-size:10px;font-weight:700;border:1px dashed var(--n-cl);background:#fff;border-radius:5px;padding:1px 5px;color:var(--n-mut)}
-.ncell{padding:4px;border-bottom:1px solid var(--n-line);border-left:1px dashed var(--n-line);display:flex;flex-wrap:wrap;gap:3px;align-content:center;align-items:center;min-width:0}
+.ncell{padding:6px;border-bottom:1px solid var(--n-line);border-left:1px dashed var(--n-line);display:flex;flex-wrap:wrap;gap:5px;align-content:center;align-items:center;min-width:0}
 .ncell:empty::after{content:"–";color:var(--n-line);font-size:12px;margin:auto}
 .ncell.c2{background:color-mix(in srgb,var(--n-acc) 2.5%,#fff)}
 .ncell.c3{background:color-mix(in srgb,var(--n-acc) 5%,#fff)}
 .ncell.c4{background:color-mix(in srgb,var(--n-acc2) 4.5%,#fff)}
-.nchip{border:1px solid var(--n-cl);background:#fff;border-radius:6px;padding:2px 6px;font:inherit;font-size:11px;font-weight:600;line-height:1.25;color:var(--n-ink);display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 5px;position:relative;text-align:left;cursor:pointer;max-width:100%}
+.nchip{border:1px solid var(--n-cl);background:#fff;border-radius:8px;padding:6px 11px;min-height:32px;font:inherit;font-size:12.5px;font-weight:700;line-height:1.25;color:var(--n-ink);display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 5px;position:relative;text-align:left;cursor:pointer;max-width:100%}
 .nchip .r{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .nchip em{font-style:normal;font-size:9.5px;font-weight:700;padding:0 4px;border-radius:4px;background:var(--n-sub);color:var(--n-mut)}
 .nchip em.we{background:var(--n-acc);color:#fff}
 .nchip small{font-size:9px;color:var(--n-mut);font-weight:500;white-space:normal}
-.nchip.ai{border-color:var(--n-acc)}
 .nchip.pf{background:var(--n-sub)}
-.nchip.on{border:2px solid var(--n-acc2);padding:1px 5px;background:var(--n-ckbg)}
+.nchip.on{border:2px solid var(--n-acc2);padding:5px 10px;background:var(--n-ckbg)}
 .nchip.on::after{content:"✓";position:absolute;top:-7px;right:-6px;width:15px;height:15px;border-radius:50%;background:var(--n-acc2);color:#fff;font-size:9.5px;font-weight:800;display:grid;place-items:center}
 .nchip.locked{opacity:.38;cursor:default}
 .nchip.add{border-style:dashed;color:var(--n-mut)}
@@ -643,6 +647,13 @@ body.pm .goal.empty-goal,body.pm .no-print,body.pm .hdr-toggle,body.pm .rm-foot,
 .pnode.drag{background:var(--n-ckbg);outline:1px dashed var(--n-acc2)}
 .pnode.drag i{background:var(--n-acc2);color:#fff}
 .nplan .pempty{font-size:11.5px;color:var(--n-mut)}
+.pnode small{font-size:8.5px;color:var(--n-mut);line-height:1.2;word-break:keep-all}
+.ngoal{margin-top:6px;border:1px solid var(--n-line);border-radius:10px;padding:7px 12px;display:grid;grid-template-columns:160px minmax(0,1fr);gap:10px;align-items:center;background:linear-gradient(100deg,#fff4f6,#fff 50%)}
+.ngoal .gh{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--n-head)}
+.ngoal .gh span{font-size:18px;line-height:1}
+.ngoal p{margin:0;font-size:13.5px;font-weight:700;white-space:pre-line;color:var(--n-ink)}
+.ngoal textarea{width:100%;font:inherit;font-size:13.5px;font-weight:700;border:1px dashed var(--blush);border-radius:8px;background:rgba(255,255,255,.8);padding:5px 9px;resize:vertical;color:var(--n-ink);min-height:34px}
+.ngoal textarea:focus{outline:none;border-color:var(--rose);border-style:solid;background:#fff}
 body.pm .nscroll{overflow:visible}
 
 /* ── 출력 ── */
@@ -678,6 +689,8 @@ body.pm .nscroll{overflow:visible}
   .rm{zoom:var(--rmz,.8);margin:var(--rmmt,0px) auto 0!important}
   .nscroll{overflow:visible}
   .nplan .ph small{display:none}
+  .ngoal.empty-goal{display:none!important}
+  .ngoal textarea{border:0!important;background:transparent!important;resize:none}
   .sc{zoom:var(--scz,.8);margin:var(--scmt,0px) auto 0!important}
   body[data-print="page"] main > .sheet{margin:0 auto!important}
   .simg{break-inside:avoid}
@@ -836,7 +849,7 @@ const FB_VER = "10.12.2";
    비워 두면 App Check를 쓰지 않습니다. (옛 reCAPTCHA v3 클래식 키를 쓸 때만 APP_CHECK_ENTERPRISE를 false로) */
 const APP_CHECK_KEY = "6Legx0QuAAAAABu2Teo0m-Ocpb2ZyMett-5ixyRI";
 const APP_CHECK_ENTERPRISE = true;
-const APP_VERSION = "2026-12-11 · 신버전 로드맵 v1.3 (App Check)";
+const APP_VERSION = "2026-12-11 · 신버전 로드맵 v1.4 (App Check)";
 
 /* ================= 저장소 (Firebase, 설정 전에는 이 브라우저) ================= */
 const DEL = Object.freeze({ __del: true });
@@ -1262,14 +1275,14 @@ function nWeek(s) {
   if (/^\(주\)$/.test(nt.trim())) { we = true; nt = ""; }
   return { nm, lv, nt, we };
 }
-function nchip(s, on, attrs) {
+function nchip(s, on, attrs, dis) {
   const pf = s.kind === "pf", ai = /^A\.?I/i.test(nKey(s));
   const locked = S.studentView && !on && !pf;
-  const { nm, lv, nt, we } = nWeek(s);
+  const { nm, lv, nt } = nWeek(s);
+  const tag = dis ? [lv, nt].filter(Boolean).join(" ") : "";
   const label = [s.name, s.level].filter(Boolean).join(" ").replace(/\n/g, " ");
   return `<button type="button" class="nchip${pf ? " pf" : ""}${ai ? " ai" : ""}${on ? " on" : ""}${locked ? " locked" : ""}"${locked ? ' aria-disabled="true"' : ""} ${attrs} aria-pressed="${on}" aria-label="${esc(label)}">`
-    + `<span class="r">${pf ? '<span aria-hidden="true">📁</span>' : ""}${esc(nm)}${lv ? `<em>${esc(lv)}</em>` : ""}${we ? '<em class="we">주말</em>' : ""}</span>`
-    + (nt ? `<small>${esc(nt)}</small>` : "") + `</button>`;
+    + `<span class="r">${pf ? '<span aria-hidden="true">📁</span>' : ""}${esc(nm)}${tag ? `<em>${esc(tag)}</em>` : ""}</span></button>`;
 }
 function nTrackIcon(c) {
   const k = iconKey(c.icon);
@@ -1289,20 +1302,30 @@ function roadmapNewHTML(R, sel, any, edit) {
   R.courses.forEach((c, ci) => {
     const col = N_COLORS[ci % N_COLORS.length];
     const cells = [[], [], [], []];
-    c.subjects.forEach(s => { if (!isCore(s)) cells[stepOf(s) - 1].push(nchip(s, sel.has(s.id), `data-act="subj" data-c="${esc(c.id)}" data-s="${esc(s.id)}"`)); });
+    /* 같은 트랙에 이름이 같은 과목이 여러 개면(예: 전산세무 2급·1급) 구분용으로 단계만 작게 표시 */
+    const cnt = {}; c.subjects.forEach(s => { const n = nWeek(s).nm; cnt[n] = (cnt[n] || 0) + 1; });
+    c.subjects.forEach(s => { if (!isCore(s)) cells[stepOf(s) - 1].push(nchip(s, sel.has(s.id), `data-act="subj" data-c="${esc(c.id)}" data-s="${esc(s.id)}"`, cnt[nWeek(s).nm] > 1)); });
     const ctrl = edit ? `<div class="cctrl">
       <button data-act="cMove" data-c="${esc(c.id)}" data-d="-1" title="위로" aria-label="위로">▲</button>
       <button data-act="cMove" data-c="${esc(c.id)}" data-d="1" title="아래로" aria-label="아래로">▼</button>
       <button data-act="cDel" data-c="${esc(c.id)}" title="과정 삭제" aria-label="과정 삭제">🗑</button></div>` : "";
     const add = edit ? `<span class="nadd"><button type="button" data-act="addSubj" data-c="${esc(c.id)}">+ 과목</button><button type="button" data-act="addPf" data-c="${esc(c.id)}">+ 수강생포폴</button></span>` : "";
-    grid += `<div class="nth" style="--tc:${col}"${clickable ? ` data-act="course" data-c="${esc(c.id)}" role="button" tabindex="0" title="${S.mode === "check" ? "과정 전체 체크" : "과정 정보 수정"}"` : ""}>${nTrackIcon(c)}<span class="tx"><b>${esc(c.name)}</b>${c.sub ? `<span>${esc(c.sub)}</span>` : ""}${add}</span>${ctrl}</div>`
+    grid += `<div class="nth" style="--tc:${col}"${clickable ? ` data-act="course" data-c="${esc(c.id)}" role="button" tabindex="0" title="${S.mode === "check" ? "과정 전체 체크" : "과정 정보 수정"}"` : ""}>${nTrackIcon(c)}<span class="tx"><b>${esc(c.name)}</b>${c.sub ? `<span>${esc(c.sub)}</span>` : ""}</span>${edit ? `<div class="nedit">${ctrl}${add}</div>` : ""}</div>`
       + cells.map((x, i) => `<div class="ncell c${i + 1}">${x.join("")}</div>`).join("");
   });
   if (!R.courses.length && !edit) grid += `<div class="empty" style="grid-column:1/-1"><p>과정이 없어요. 상단 [편집]에서 과정을 추가하세요.</p></div>`;
   const addC = edit ? `<div class="add-course"><button class="btn" data-act="addCourse">+ 과정 추가</button></div>` : "";
-  const legend = `<div class="nlegend"><span><em>1~2</em>모듈 개월 수</span><span><em class="we">주말</em>주말반</span><span>📁 수강생포폴</span>${edit ? "<span>과목을 누르면 STEP·디자인 코어도 바꿀 수 있어요</span>" : ""}</div>`;
+  const legend = `<div class="nlegend"><span>과목을 누르면 세부 커리큘럼을 볼 수 있어요</span><span>📁 수강생포폴</span><span>개월 수·주말반·설명은 아래 과정설계에 표시돼요</span>${edit ? "<span>편집: 과목을 누르면 STEP·디자인 코어도 바꿀 수 있어요</span>" : ""}</div>`;
   const foot = edit ? `<div class="rm-foot"><button class="btn sm danger" data-act="resetRoadmap">기본 로드맵으로 되돌리기</button></div>` : "";
-  return `<section class="sheet rm nrm mode-${S.mode}${S.focus && any && S.mode !== "edit" ? " focus" : ""}">${goalHTML()}<div class="nscroll"><div class="nin">${head}${core}<div class="ngrid">${grid}</div>${addC}${planHTML(sel)}${legend}</div></div>${foot}</section>`;
+  return `<section class="sheet rm nrm mode-${S.mode}${S.focus && any && S.mode !== "edit" ? " focus" : ""}"><div class="nscroll"><div class="nin">${head}${core}<div class="ngrid">${grid}</div>${addC}${planHTML(sel)}${goalNewHTML()}${legend}</div></div>${foot}</section>`;
+}
+/* 신버전: 목표를 과정설계 밑에 간단 요약으로 */
+function goalNewHTML() {
+  const st = S.cur; if (!st) return "";
+  const g = st.goal || "";
+  const who = `<div class="gh"><span aria-hidden="true">🎯</span>${esc(st.name || "수강생")} 님의 목표</div>`;
+  if (!canEdit()) return g.trim() ? `<div class="ngoal">${who}<p>${esc(g)}</p></div>` : "";
+  return `<div class="ngoal${g.trim() ? "" : " empty-goal"}">${who}<textarea data-k="goal" rows="1" placeholder="예: 11월까지 시각편집과정 7과목 이수 / 편집디자이너 취업 / 희망연봉 : 3000" aria-label="수강생 목표">${esc(g)}</textarea></div>`;
 }
 /* 과정설계: 체크한 과목을 순서대로 (같은 과목은 한 번만) */
 function planItems(sel) {
@@ -1327,8 +1350,8 @@ function planHTML(sel) {
   const mc = mainCourse(sel);
   return `<div class="nplan"><div class="ph"><b>${esc(S.cur.name || "수강생")} 님 과정설계</b><span>${mc ? esc(mc.name) + " 트랙 · " : ""}${items.length}과목</span>${mv ? "<small>과목을 끌어서 순서 변경</small>" : ""}</div>
     <div class="pp"><div class="pbar"></div><div class="pnodes" id="planNodes">${items.map((x, i) => {
-      const { lv, we } = nWeek(x.s);
-      return `<div class="pnode${mv ? " mv" : ""}"${mv ? ' tabindex="0"' : ""} data-s="${esc(x.s.id)}" aria-label="${i + 1}번 ${esc((x.s.name || "").replace(/\n/g, " "))}${mv ? ", 좌우 방향키로 순서 이동" : ""}"><i>${i + 1}</i><b>${esc((x.s.name || "").replace(/\n/g, " "))}</b>${lv || we ? `<em>${esc(lv)}${we ? " 주말" : ""}</em>` : ""}</div>`;
+      const { lv, nt, we } = nWeek(x.s);
+      return `<div class="pnode${mv ? " mv" : ""}"${mv ? ' tabindex="0"' : ""} data-s="${esc(x.s.id)}" aria-label="${i + 1}번 ${esc((x.s.name || "").replace(/\n/g, " "))}${mv ? ", 좌우 방향키로 순서 이동" : ""}"><i>${i + 1}</i><b>${esc(nWeek(x.s).nm)}</b>${lv || we ? `<em>${esc(lv)}${lv && we ? " · " : ""}${we ? "주말" : ""}</em>` : ""}${nt ? `<small>${esc(nt)}</small>` : ""}</div>`;
     }).join("")}</div></div></div>`;
 }
 function planSync(save) {
