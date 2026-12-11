@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>교육과정 로드맵 &amp; 수업일정</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<!--
+  © SBS아카데미컴퓨터AIX학원 홍대점. All rights reserved.
+  이 페이지의 코드·디자인·교육과정 자료는 SBS아카데미컴퓨터AIX학원 홍대점의 내부 상담용 자산입니다.
+  권한 없는 복제·수정·배포·사용을 금지합니다.
+-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -285,6 +292,11 @@ input.pf-cap{width:calc(100% - 24px);border:1px solid var(--line);border-radius:
 @media screen and (max-width:860px){.yctl{position:static;transform:none;display:flex;justify-content:center;margin-top:6px}}
 /* 하단 버튼 */
 .app-ver{text-align:center;font-size:11px;color:var(--muted);margin:0 0 6px}
+.app-copy{text-align:center;font-size:10.5px;color:var(--muted);margin:0 0 4px}
+.app-copy a{color:inherit}
+.app-copy .rc{display:none}
+.appcheck .app-copy .rc{display:inline}
+.grecaptcha-badge{visibility:hidden!important}
 .home-actions{display:flex;justify-content:center;gap:12px;margin:6px 0 30px;flex-wrap:wrap}
 .btn.lg{height:46px;padding:0 26px;font-size:15px;border-radius:12px}
 .modal .pp{display:grid;gap:10px;padding:4px 2px}
@@ -819,7 +831,12 @@ const FIREBASE_CONFIG = {
   appId: "1:106910380951:web:1c01a80781179f90668ad2"
 };
 const FB_VER = "10.12.2";
-const APP_VERSION = "2026-12-11 · 신버전 로드맵 v1";
+/* ★ App Check (우리 사이트에서 온 요청만 데이터베이스 접근 허용)
+   reCAPTCHA "사이트 키"를 아래 따옴표 안에 붙여 넣으세요. 비워 두면 App Check를 쓰지 않습니다.
+   reCAPTCHA Enterprise 키를 쓸 때만 APP_CHECK_ENTERPRISE를 true로 바꾸세요. */
+const APP_CHECK_KEY = "";
+const APP_CHECK_ENTERPRISE = false;
+const APP_VERSION = "2026-12-11 · 신버전 로드맵 v1.1 (보호 설정)";
 
 /* ================= 저장소 (Firebase, 설정 전에는 이 브라우저) ================= */
 const DEL = Object.freeze({ __del: true });
@@ -844,6 +861,16 @@ const Store = {
       const base = `https://www.gstatic.com/firebasejs/${FB_VER}/`;
       const [appM, authM, fsM] = await Promise.all([import(base + "firebase-app.js"), import(base + "firebase-auth.js"), import(base + "firebase-firestore.js")]);
       const app = appM.initializeApp(FIREBASE_CONFIG);
+      if (APP_CHECK_KEY) {
+        try {
+          const acM = await import(base + "firebase-app-check.js");
+          acM.initializeAppCheck(app, {
+            provider: APP_CHECK_ENTERPRISE ? new acM.ReCaptchaEnterpriseProvider(APP_CHECK_KEY) : new acM.ReCaptchaV3Provider(APP_CHECK_KEY),
+            isTokenAutoRefreshEnabled: true
+          });
+          document.documentElement.classList.add("appcheck");
+        } catch (e) { console.error("App Check", e); }
+      }
       this.m = fsM; this.a = authM;
       this.fs = fsM.getFirestore(app);
       this.auth = authM.getAuth(app);
@@ -2088,7 +2115,7 @@ function homeActions() {
   const st = S.cur;
   const showExBtn = st && (!S.studentView || exHasContent());
   const exLabel = S.showEx ? "📝 탐색표 닫기" : (canEdit() && !S.studentView ? "📝 탐색표 작성" : "📝 탐색표 보기");
-  return `<p class="app-ver no-print">페이지 버전: ${APP_VERSION}</p><div class="home-actions no-print">
+  return `<p class="app-copy no-print">© SBS아카데미컴퓨터AIX학원 홍대점 · 내부 상담용 자료 · 무단 복제·사용 금지<span class="rc"> · 이 사이트는 reCAPTCHA로 보호되며 Google <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">개인정보처리방침</a>과 <a href="https://policies.google.com/terms" target="_blank" rel="noopener">서비스 약관</a>이 적용됩니다</span></p><p class="app-ver no-print">페이지 버전: ${APP_VERSION}</p><div class="home-actions no-print">
     ${showExBtn || (canEdit() && !S.studentView) ? `<button class="btn lg" data-act="exToggle">${exLabel}</button>` : ""}
     ${canEdit() && !S.studentView ? `<button class="btn lg${S.showQ ? " rose" : ""}" data-act="quoteToggle">${S.showQ ? "💰 견적서 닫기" : (qHas() ? "💰 견적서 보기" : "💰 견적서 작성")}</button>` : ""}
     <button class="btn lg pri" data-act="print">🖨 출력</button>
